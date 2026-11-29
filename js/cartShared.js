@@ -8,6 +8,10 @@ export function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
+export function clearCart() {
+  cart = [];
+  saveCart();
+}
 
 export function getCartItems() {
     return getCart()

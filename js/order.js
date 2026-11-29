@@ -1,4 +1,5 @@
 let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let emptyOrders = document.querySelector(".js-empty-orders")
 
 function saveOrders() {
   localStorage.setItem("orders", JSON.stringify(orders));
@@ -6,6 +7,13 @@ function saveOrders() {
 
 export function getOrders() {
   return orders;
+}
+
+checkOrders();
+
+function checkOrders() {
+    let orderslength = getOrders();
+    emptyOrders.classList.remove("hidden");
 }
 
 export function placeOrder(userId, items, totals, address) {

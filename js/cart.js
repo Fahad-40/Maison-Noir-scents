@@ -3,6 +3,7 @@ import { updateCartBadge } from "./script.js";
 import { calculateTotals } from "./cartShared.js";
 import { calculateSubtotal } from "./cartShared.js";
 import { saveCart } from "./cartShared.js";
+import { clearCart } from "./cartShared.js";
 
 let cartItemsDisplay = document.querySelector(".js-cart-items");
 let emptyCart = document.querySelector(".js-empty-cart");

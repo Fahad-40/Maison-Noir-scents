@@ -2,6 +2,8 @@ import { calculateTotals } from "./cartShared.js";
 import { calculateSubtotal } from "./cartShared.js";
 import { getCartItems } from "./cartShared.js";
 import { getCurrentUser } from "./authShared.js";
+import { updateCartBadge } from "./script.js";
+import { placeOrder } from "./order.js";
 
 let subTotalDisplay = document.querySelector(".js-checkout-subtotal");
 let taxDisplay = document.querySelector(".js-checkout-tax");
