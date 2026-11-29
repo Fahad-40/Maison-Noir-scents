@@ -23,11 +23,19 @@ let inputPhone = document.querySelector(".js-input-phone");
 
 blockError();
 
-let user = getCurrentUser ();
+let user = getCurrentUser();
 
-if (user === null) {
-  authNotice.classList.remove("hidden");
-  return;
+if (!user) {
+    authNotice.classList.remove("hidden");
+    checkoutMainContainer.classList.add("hidden");
+    // ProgressIndicator.classList.add("hidden");
+    
+}
+else {
+    authNotice.classList.add("hidden");
+    checkoutMainContainer.classList.remove("hidden");
+    updateCheckoutUi();
+    renderCheckoutItmes()
 }
 
 function showError(msg) {

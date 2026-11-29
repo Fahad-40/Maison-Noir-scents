@@ -229,6 +229,7 @@ let logoutTrigger = document.querySelector(".js-logout-trigger");
 let logoutModal = document.querySelector(".js-logout-modal");
 let userInitials = document.querySelector(".js-user-initials");
 let materialSymbolsOutlined = document.querySelector(".js-nav-fav-icon");
+let loginLink = document.querySelector(".js-login-link");
 let screenMode = localStorage.getItem("screenModeLS") || "light";
 
 // SCREEN MODE
@@ -263,7 +264,11 @@ export function updateAuthUi() {
     logoutTrigger.classList.remove("hidden")
     let firstName = signOutBtnChecker.firstName.charAt(0).toUpperCase(); 
     let lastName = signOutBtnChecker.lastName.charAt(0).toUpperCase(); 
-    userInitials.textContent = `${firstName}${lastName}`
+userInitials.textContent = `${firstName}${lastName}`
+
+   let formattedFirstName = signOutBtnChecker.firstName.charAt(0).toUpperCase() + signOutBtnChecker.firstName.slice(1).toLowerCase();
+    let formattedLastName = signOutBtnChecker.lastName.charAt(0).toUpperCase() + signOutBtnChecker.lastName.slice(1).toLowerCase();
+loginLink.textContent = `${formattedFirstName} ${formattedLastName}`;
   }
 }
 updateAuthUi()

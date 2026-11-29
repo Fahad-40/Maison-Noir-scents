@@ -4,6 +4,10 @@ import { getCart } from "./cart.js";
 const TAX_RATE = 0.05;
 const SHIPPING_FEE = 15; // abhi tay karna hai
 
+export function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
 
 export function getCartItems() {
     return getCart()

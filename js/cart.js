@@ -2,6 +2,7 @@ import { productsData } from "./productData.js";
 import { updateCartBadge } from "./script.js";
 import { calculateTotals } from "./cartShared.js";
 import { calculateSubtotal } from "./cartShared.js";
+import { saveCart } from "./cartShared.js";
 
 let cartItemsDisplay = document.querySelector(".js-cart-items");
 let emptyCart = document.querySelector(".js-empty-cart");
@@ -15,12 +16,14 @@ let cartShipping = document.querySelector(".js-cart-shipping");
 let subTotal;
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-function saveCart() {
-    localStorage.setItem("cart", JSON.stringify(cart));
-}
 
 export function getCart() {
     return cart;
+}
+
+export function clearCart() {
+  cart = [];
+  saveCart();
 }
 
 export function addToCart(productID, size) {

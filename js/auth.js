@@ -3,7 +3,7 @@ let tabsignUp = document.querySelector(".js-tab-signup");
 let loginForm = document.querySelector(".js-login-form");
 let signUpForm = document.querySelector(".js-signup-form");
 const signupSuccessUI = document.querySelector(".js-signup-success");
-
+const activeClasses = ["border-b-2", "border-secondary"];
 
 tabLogin.addEventListener("click", () => {
   signupSuccessUI.classList.add("hidden")

@@ -1,4 +1,4 @@
-import { signUp } from "./auth.js";
+import { signUp } from "./authShared.js";
 
 const signupForm = document.querySelector(".js-signup-form");
 const errorAlertUI = signupForm.querySelector(".js-login-alert");

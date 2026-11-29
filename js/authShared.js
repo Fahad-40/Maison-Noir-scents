@@ -58,6 +58,6 @@ export function logOut() {
   saveCurrentUser();
 }
 
-const activeClasses = ["border-b-2", "border-secondary"];
+
 
 
