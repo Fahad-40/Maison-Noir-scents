@@ -1,6 +1,7 @@
 import { productsData } from "./productData.js";
 import { getFavourites, saveFavorites } from "./favoritesStorage.js";
 import { addToCart } from "./cart.js";
+import { updateCartBadge } from "./script.js";
 import { showToast } from "./toast.js";
 import { updateFavBadge } from "./script.js";
 
@@ -104,7 +105,7 @@ ProductGridContainer.addEventListener("click", (e) => {
   let result = addToCart(product.id, product.defaultSize);
 
   showToast(result === "updated" ? "Already in your cart, quantity increased" : "Added to your cart");
-
+updateCartBadge();
 })
 
 // renderFeaturedCards(productsData);

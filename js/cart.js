@@ -180,10 +180,10 @@ function updateCart() {
   if (!cartSubtotal) return;
   let data = calculateTotals(calculateSubtotal());
 
-cartSubtotal.textContent = `$${data.subtotal}`
-cartTotal.textContent = `$${data.total}`
-cartShipping.textContent = `$${data.shipping}`
-cartTax.textContent = `$${data.tax}`
+cartSubtotal.textContent = `$${Number(data.subtotal).toFixed(2)}`;
+cartTotal.textContent = `$${Number(data.total).toFixed(2)}`;
+cartShipping.textContent = `$${Number(data.shipping).toFixed(2)}`;
+cartTax.textContent = `$${Number(data.tax).toFixed(2)}`;
 }
 
 updateCart()

@@ -3,7 +3,7 @@ import { calculateSubtotal } from "./cartShared.js";
 import { getCartItems } from "./cartShared.js";
 import { getCurrentUser } from "./authShared.js";
 import { placeOrder } from "./sharedOrder.js";
-import { clearCart } from "./clearCart.js";
+import { clearCart } from "./cart.js";
 import { updateCartBadge } from "./script.js";
 
 let subTotalDisplay = document.querySelector(".js-checkout-subtotal");
@@ -51,10 +51,10 @@ function blockError() {
 function updateCheckoutUi() {
     let data = calculateTotals(calculateSubtotal());
 
-    subTotalDisplay.textContent = `$${data.subtotal}`
-    taxDisplay.textContent = `$${data.tax}`
-    shippingDisplay.textContent = `$${data.shipping}`
-    totalDisplay.textContent = `$${data.total}`
+  subTotalDisplay.textContent = `$${Number(data.subtotal).toFixed(2)}`;
+taxDisplay.textContent = `$${Number(data.tax).toFixed(2)}`;
+shippingDisplay.textContent = `$${Number(data.shipping).toFixed(2)}`;
+totalDisplay.textContent = `$${Number(data.total).toFixed(2)}`;
 }
 
 updateCheckoutUi();
@@ -110,11 +110,10 @@ checkoutForm.addEventListener("submit", (e) => {
 
     clearCart();
     updateCartBadge();
-    
+
     orderSuccessUI.classList.remove("hidden");
     checkoutMainContainer.classList.add("hidden");
     ProgressIndicator.classList.add("hidden");
-
 
 })
 
