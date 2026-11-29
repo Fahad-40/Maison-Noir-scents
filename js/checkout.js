@@ -3,7 +3,7 @@ import { calculateSubtotal } from "./cartShared.js";
 import { getCartItems } from "./cartShared.js";
 import { getCurrentUser } from "./authShared.js";
 import { updateCartBadge } from "./script.js";
-// import { placeOrder } from "./order.js";
+// import { placeOrder } from "./SharedOrder.js";
 
 let subTotalDisplay = document.querySelector(".js-checkout-subtotal");
 let taxDisplay = document.querySelector(".js-checkout-tax");
@@ -19,8 +19,6 @@ let errorAlert = document.querySelector(".js-error-alert");
 let errorAlertText = document.querySelector(".js-error-alert-text");
 let authNotice = document.querySelector(".js-auth-notice");
 
-
-
 let inputName = document.querySelector(".js-input-name");
 let inputAddress = document.querySelector(".js-input-address");
 let inputPhone = document.querySelector(".js-input-phone");
@@ -32,8 +30,6 @@ let user = getCurrentUser();
 if (!user) {
     authNotice.classList.remove("hidden");
     checkoutMainContainer.classList.add("hidden");
-    // ProgressIndicator.classList.add("hidden");
-    
 }
 else {
     authNotice.classList.add("hidden");
