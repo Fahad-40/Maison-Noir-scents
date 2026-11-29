@@ -269,6 +269,7 @@ export function updateAuthUi() {
 
     let formattedFirstName = signOutBtnChecker.firstName.charAt(0).toUpperCase() + signOutBtnChecker.firstName.slice(1).toLowerCase();
     let formattedLastName = signOutBtnChecker.lastName.charAt(0).toUpperCase() + signOutBtnChecker.lastName.slice(1).toLowerCase();
+    loginLink.textContent = `${formattedFirstName} ${formattedLastName}`;
   }
 }
 updateAuthUi()
