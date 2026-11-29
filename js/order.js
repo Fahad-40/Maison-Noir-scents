@@ -1,5 +1,7 @@
 import { getCart } from "./cart.js";
 import { getCurrentUser } from "./authShared.js";
+
+
 let emptyOrders = document.querySelector(".js-empty-orders")
 let ordersList = document.querySelector(".js-orders-list")
 let authNotice = document.querySelector(".js-auth-notice");

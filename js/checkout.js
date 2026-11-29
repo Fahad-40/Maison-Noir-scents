@@ -2,8 +2,9 @@ import { calculateTotals } from "./cartShared.js";
 import { calculateSubtotal } from "./cartShared.js";
 import { getCartItems } from "./cartShared.js";
 import { getCurrentUser } from "./authShared.js";
+import { placeOrder } from "./sharedOrder.js";
+import { clearCart } from "./clearCart.js";
 import { updateCartBadge } from "./script.js";
-// import { placeOrder } from "./SharedOrder.js";
 
 let subTotalDisplay = document.querySelector(".js-checkout-subtotal");
 let taxDisplay = document.querySelector(".js-checkout-tax");
@@ -96,9 +97,24 @@ checkoutForm.addEventListener("submit", (e) => {
         return showError("Please Fill all credentials!")
     }
 
+    let items = getCartItems();
+    let CalcultedData = calculateTotals(calculateSubtotal());
+
+    let address = {
+        name: inputNameValue,
+        phoneNumber: inputPhoneValue,
+        address: inputAddressValue
+    }
+
+    const order = placeOrder(user.id, items, CalcultedData, address);
+
+    clearCart();
+    updateCartBadge();
+    
     orderSuccessUI.classList.remove("hidden");
     checkoutMainContainer.classList.add("hidden");
     ProgressIndicator.classList.add("hidden");
+
 
 })
 
