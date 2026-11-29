@@ -2,8 +2,8 @@ import { productsData } from "./productData.js";
 import { updateCartBadge } from "./script.js";
 import { calculateTotals } from "./cartShared.js";
 import { calculateSubtotal } from "./cartShared.js";
-import { saveCart } from "./cartShared.js";
-import { clearCart } from "./cartShared.js";
+// import { saveCart } from "./cartShared.js";
+// import { clearCart } from "./cartShared.js";
 
 let cartItemsDisplay = document.querySelector(".js-cart-items");
 let emptyCart = document.querySelector(".js-empty-cart");
@@ -25,6 +25,9 @@ export function getCart() {
 export function clearCart() {
   cart = [];
   saveCart();
+}
+export function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 export function addToCart(productID, size) {

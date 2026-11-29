@@ -258,17 +258,17 @@ export function updateAuthUi() {
   let signOutBtnChecker = getCurrentUser()
   if (signOutBtnChecker === null) {
     logoutTrigger.classList.add("hidden")
-     userInitials.textContent = `MN`
+    userInitials.textContent = `MN`
+    loginLink.textContent = `Sign In / Account`;
   }
   else {
     logoutTrigger.classList.remove("hidden")
-    let firstName = signOutBtnChecker.firstName.charAt(0).toUpperCase(); 
-    let lastName = signOutBtnChecker.lastName.charAt(0).toUpperCase(); 
-userInitials.textContent = `${firstName}${lastName}`
+    let firstName = signOutBtnChecker.firstName.charAt(0).toUpperCase();
+    let lastName = signOutBtnChecker.lastName.charAt(0).toUpperCase();
+    userInitials.textContent = `${firstName}${lastName}`
 
-   let formattedFirstName = signOutBtnChecker.firstName.charAt(0).toUpperCase() + signOutBtnChecker.firstName.slice(1).toLowerCase();
+    let formattedFirstName = signOutBtnChecker.firstName.charAt(0).toUpperCase() + signOutBtnChecker.firstName.slice(1).toLowerCase();
     let formattedLastName = signOutBtnChecker.lastName.charAt(0).toUpperCase() + signOutBtnChecker.lastName.slice(1).toLowerCase();
-loginLink.textContent = `${formattedFirstName} ${formattedLastName}`;
   }
 }
 updateAuthUi()
@@ -301,7 +301,7 @@ let coloredFavClass = "material-symbols-outlined text-[18px] icon-filled text-se
 
 export function updateFavBadge() {
   let favLength = getFavourites();
-  
+
   favCount.textContent = `${favLength.length}`
   if (favLength.length > 0) {
     materialSymbolsOutlined.className = coloredFavClass;

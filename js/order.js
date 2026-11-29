@@ -1,5 +1,10 @@
+import { getCart } from "./cart.js";
+import { getCurrentUser } from "./authShared.js";
+
 let orders = JSON.parse(localStorage.getItem("orders")) || [];
 let emptyOrders = document.querySelector(".js-empty-orders")
+let ordersList = document.querySelector(".js-orders-list")
+let authNotice = document.querySelector(".js-auth-notice");
 
 function saveOrders() {
   localStorage.setItem("orders", JSON.stringify(orders));
@@ -8,12 +13,27 @@ function saveOrders() {
 export function getOrders() {
   return orders;
 }
+let user = getCurrentUser();
 
-checkOrders();
+if (!user) {
+    authNotice.classList.remove("hidden");
+    ordersList.classList.add("hidden");
+    // ProgressIndicator.classList.add("hidden");
+    
+}
+else {
+    authNotice.classList.add("hidden");
+    ordersList.classList.remove("hidden");
+    checkOrders();
+}
+
 
 function checkOrders() {
-    let orderslength = getOrders();
-    emptyOrders.classList.remove("hidden");
+    let orderslength = getCart().length;
+    if (orderslength === 0) {
+        ordersList.classList.add("hidden")
+        emptyOrders.classList.remove("hidden");
+    }
 }
 
 export function placeOrder(userId, items, totals, address) {
