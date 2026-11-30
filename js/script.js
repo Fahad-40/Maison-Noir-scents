@@ -287,6 +287,8 @@ logoutModal.addEventListener("click", (e) => {
     logoutModal.classList.add("hidden");
     logOut();
     updateAuthUi()
+    window.location.href = "auth.html";
+
   }
 
 })
