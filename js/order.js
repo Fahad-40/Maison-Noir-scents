@@ -149,7 +149,11 @@ ordersListContainer.addEventListener("click", (e) => {
 
   if (replenishBtn) {
     let order = userOrders.find(order => order.id === replenishBtn.dataset.id)
-
+    order.items.forEach((item) => {
+      addToCart(item.productId, item.size);
+    });
+    updateCartBadge();
+    showToast("Item Replenished Successfully! Go to your Shopping Bag.")
     // order = userOrders me find (id === replenishBtn.dataset.orderId)
     // order.items.forEach: addToCart(item.productId, item.size)
   }
