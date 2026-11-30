@@ -46,8 +46,7 @@ function formatDate(isoString) {
 }
 
 function renderOrders(orders) {
-  // 1. container khali ho to "No orders yet" dikhao aur return
-  // 2. warna container.innerHTML = orders.map(order => `...card...`).join("")
+
   ordersListContainer.innerHTML = "";
   
   ordersListContainer.innerHTML = orders.map((order) =>`

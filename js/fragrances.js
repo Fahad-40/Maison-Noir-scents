@@ -17,8 +17,25 @@ let favToggleCheckbox = document.querySelector(".js-favorites-toggle");
 let prevBtn = document.querySelector(".prevBtn");
 let nextBtn = document.querySelector(".nextBtn");
 let paginationDiv = document.querySelector(".pagination-div");
+const categoryButtons = document.querySelectorAll(".js-category-btn");
+const pageButtons = document.querySelectorAll('.pagination-div [data-page]:not([data-page="prev"]):not([data-page="next"])');
+
+const activeCatClasses = ["bg-primary", "dark:bg-zinc-100", "text-on-primary", "dark:text-zinc-950"];
+const inactiveCatClasses = ["bg-transparent", "text-on-surface-variant", "dark:text-zinc-400", "hover:text-primary", "dark:hover:text-white", "border", "border-outline-variant/50", "dark:border-zinc-700"];
+
+function updateCategoryButtonUI() {
+  categoryButtons.forEach((btn) => {
+    const isSelected = btn.dataset.cat === categoryName;
+    btn.classList.remove(...(isSelected ? inactiveCatClasses : activeCatClasses));
+    btn.classList.add(...(isSelected ? activeCatClasses : inactiveCatClasses));
+  });
+}
+
 let currentPage = 1;
 let perPage = 8;
+
+const activePageClasses = ["bg-primary", "dark:bg-zinc-100", "text-on-primary", "dark:text-zinc-950", "font-semibold"];
+const inactivePageClasses = ["border", "border-outline-variant/40", "dark:border-zinc-700", "text-on-surface", "dark:text-zinc-300", "hover:bg-surface-container-low", "dark:hover:bg-zinc-800", "transition-colors"];
 
 paginationDiv.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-page]");
@@ -36,7 +53,27 @@ paginationDiv.addEventListener("click", (e) => {
 
   applyFilters();
 });
+function updatePaginationUI(totalPages) {
+  pageButtons.forEach((btn) => {
+    const pageNum = Number(btn.dataset.page);
+    const isActive = pageNum === currentPage;
 
+    btn.classList.remove(...(isActive ? inactivePageClasses : activePageClasses));
+    btn.classList.add(...(isActive ? activePageClasses : inactivePageClasses));
+
+    if (isActive) {
+      btn.setAttribute("aria-current", "page");
+    } else {
+      btn.removeAttribute("aria-current");
+    }
+
+    // Agar filter ke baad pages kam hon toh extra page numbers hide kar dein
+    btn.classList.toggle("hidden", pageNum > totalPages);
+  });
+
+  prevBtn.disabled = currentPage <= 1;
+  nextBtn.disabled = currentPage >= totalPages || totalPages === 0;
+}
 let favorites = getFavourites();
 
 function renderFeaturedCards(productsData) {
@@ -125,6 +162,7 @@ filtersBox.addEventListener("click", (e) => {
   if (e.target.closest(".js-category-btn")) {
     let productCategoryBtn = e.target.closest(".js-category-btn");
     categoryName = productCategoryBtn.dataset.cat;
+    updateCategoryButtonUI() 
     applyFilters()
   }
 
@@ -177,8 +215,7 @@ function applyFilters() {
 
   let totalPages = Math.ceil(filteredArray.length / perPage);
 
-  prevBtn.disabled = currentPage === 1;
-  nextBtn.disabled = currentPage === totalPages;
+updatePaginationUI(totalPages);
 
   let paginatedResult = filteredArray.slice(start, end)
 
@@ -231,6 +268,7 @@ resetBtn.addEventListener("click", () => {
   currentSearch = "";
   showfavourites = false;
   categoryName = "all";
+  updateCategoryButtonUI() 
   currentPage = 1;
   searchBox.value = "";
   favToggleCheckbox.checked = false;
