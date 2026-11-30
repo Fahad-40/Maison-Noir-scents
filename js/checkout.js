@@ -12,6 +12,7 @@ let shippingDisplay = document.querySelector(".js-checkout-shipping");
 let totalDisplay = document.querySelector(".js-checkout-total");
 let checkoutItemsContainer = document.querySelector(".js-checkout-items");
 let orderSuccessUI = document.querySelector(".js-order-success");
+let orderSuccessID = document.querySelector(".js-success-order-id");
 let placeOrderBtn = document.querySelector(".js-place-order");
 let checkoutForm = document.querySelector(".js-checkout-form");
 let checkoutMainContainer = document.querySelector(".js-checkout-container");
@@ -112,6 +113,7 @@ checkoutForm.addEventListener("submit", (e) => {
     updateCartBadge();
 
     orderSuccessUI.classList.remove("hidden");
+    orderSuccessID.textContent = `${order.id}`
     checkoutMainContainer.classList.add("hidden");
     ProgressIndicator.classList.add("hidden");
 

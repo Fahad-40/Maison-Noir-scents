@@ -1,5 +1,8 @@
 import { getCurrentUser } from "./authShared.js";
 import { getOrders } from "./sharedOrder.js";
+import { addToCart } from "./cart.js";
+import { updateCartBadge } from "./script.js";
+import { showToast } from "./toast.js";
 
 let emptyOrders = document.querySelector(".js-empty-orders")
 let ordersList = document.querySelector(".js-orders-list")
@@ -10,31 +13,31 @@ let user = getCurrentUser();
 const userOrders = getUserOrders();
 
 
-console.log("user order",userOrders);
+console.log("user order", userOrders);
 function getUserOrders() {
-    if (!user) {
-        authNotice.classList.remove("hidden");
-        ordersList.classList.add("hidden");
-        
-    }
-    else {
-        authNotice.classList.add("hidden");
-        ordersList.classList.remove("hidden");
-        checkOrders();
-        return getOrders()
-        .filter(order => order.userId === user.id)
-        .sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (!user) {
+    authNotice.classList.remove("hidden");
+    ordersList.classList.add("hidden");
 
-    }
-    
+  }
+  else {
+    authNotice.classList.add("hidden");
+    ordersList.classList.remove("hidden");
+    checkOrders();
+    return getOrders()
+      .filter(order => order.userId === user.id)
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  }
+
 }
 renderOrders(userOrders);
 function checkOrders() {
-    let orderslength = getOrders().length;
-    if (orderslength === 0) {
-        ordersList.classList.add("hidden")
-        emptyOrders.classList.remove("hidden");
-    }
+  let orderslength = getOrders().length;
+  if (orderslength === 0) {
+    ordersList.classList.add("hidden")
+    emptyOrders.classList.remove("hidden");
+  }
 }
 
 function formatDate(isoString) {
@@ -48,8 +51,8 @@ function formatDate(isoString) {
 function renderOrders(orders) {
 
   ordersListContainer.innerHTML = "";
-  
-  ordersListContainer.innerHTML = orders.map((order) =>`
+
+  ordersListContainer.innerHTML = orders.map((order) => `
   
         <!-- Sample Order Card 1 -->
     <article class="js-order-card w-full bg-surface-container-lowest dark:bg-[#161619] border border-outline-variant/40 dark:border-zinc-800 transition-colors" data-order-id="${order.id}">
@@ -106,7 +109,7 @@ function renderOrders(orders) {
 
         <div class="flex items-center gap-4 shrink-0">
           <span class="text-sm font-medium text-primary dark:text-zinc-100">$${(item.price * item.quantity).toFixed(2)}</span>
-          <button class="js-reorder-item hidden sm:inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-widest text-on-surface-variant dark:text-zinc-400 hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" data-id="${item.id}" data-size="${item.size}" type="button">
+          <button "data-id=${item.id}" "data-id=${item.size}" class="js-reorder-item hidden sm:inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-widest text-on-surface-variant dark:text-zinc-400 hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors" data-id="${item.id}" data-size="${item.size}" type="button">
             <span class="material-symbols-outlined text-[15px]">refresh</span>
             <span>Reorder</span>
           </button>
@@ -121,7 +124,7 @@ function renderOrders(orders) {
       <span class="material-symbols-outlined text-[15px] text-secondary dark:text-secondary-fixed-dim shrink-0">location_on</span>
       <span class="truncate">Dispatched to: ${order.address.address}</span>
     </div>
-    <button class="js-reorder-order shrink-0 text-[11px] font-medium uppercase tracking-widest text-primary dark:text-zinc-200 hover:text-secondary dark:hover:text-secondary-fixed-dim inline-flex items-center gap-1.5 self-start sm:self-auto transition-colors" type="button">
+    <button "data-id=${order.id}" class="js-replenish-order shrink-0 text-[11px] font-medium uppercase tracking-widest text-primary dark:text-zinc-200 hover:text-secondary dark:hover:text-secondary-fixed-dim inline-flex items-center gap-1.5 self-start sm:self-auto transition-colors" type="button">
       <span>Replenish Order</span>
       <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
     </button>
@@ -132,3 +135,23 @@ function renderOrders(orders) {
   `).join("");
 
 }
+
+ordersListContainer.addEventListener("click", (e) => {
+
+  const reorderBtn = e.target.closest(".js-reorder-item");
+  const replenishBtn = e.target.closest(".js-replenish-order");
+
+  if (reorderBtn) {
+    addToCart(reorderBtn.dataset.id, reorderBtn.dataset.size)
+    updateCartBadge();
+    showToast("Item Reorded Successfully! Go to your Shopping Bag.")
+
+  }
+
+  if (replenishBtn) {
+    // order = userOrders me find (id === replenishBtn.dataset.orderId)
+    // order.items.forEach: addToCart(item.productId, item.size)
+  }
+
+  // dono ke baad: updateCartBadge() aur showToast(...)
+});
